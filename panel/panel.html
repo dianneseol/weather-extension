@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>날씨 검색창 설정</title>
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+  <body>
+    <section class="now" aria-live="polite">
+      <h1 id="line">기상청 날씨를 읽는 중</h1>
+      <p id="detail"></p>
+      <p id="trouble" class="trouble" hidden></p>
+    </section>
+
+    <section>
+      <div class="row">
+        <div>
+          <strong id="place"></strong>
+          <small id="via"></small>
+        </div>
+        <button type="button" class="quiet" id="here">다시 찾기</button>
+      </div>
+      <button type="button" class="link" id="pick" aria-expanded="false" aria-controls="finder">지역 직접 고르기</button>
+      <div id="finder" hidden>
+        <input id="q" type="text" placeholder="동네나 구 이름" aria-label="동네나 구 이름" autocomplete="off" spellcheck="false" />
+        <ul id="list" role="listbox" aria-label="찾은 동네"></ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>날씨</h2>
+      <div class="chips" id="chips" role="radiogroup" aria-label="보여 줄 날씨"></div>
+    </section>
+
+    <section class="last">
+      <label class="row two">
+        <span>새 탭을 구글 첫 화면으로 열기<small>크롬 기본 새 탭에는 날씨를 띄울 수 없습니다</small></span>
+        <input type="checkbox" role="switch" id="newtab" />
+      </label>
+      <label class="row two">
+        <span>검색 결과에서도 보이기<small>검색바는 그대로 두고, 창 바닥의 눈과 우산만 만질 수 있습니다</small></span>
+        <input type="checkbox" role="switch" id="results" />
+      </label>
+      <div class="row" id="siteRow" hidden>
+        <label for="site" id="siteName"></label>
+        <input type="checkbox" role="switch" id="site" />
+        <button type="button" class="quiet" id="add" hidden>이 사이트에도 적용</button>
+      </div>
+      <label class="row"><span>날씨 검색창 켜기</span><input type="checkbox" role="switch" id="on" /></label>
+    </section>
+
+    <footer>
+      <span id="source">기상청 날씨누리</span>
+      <button type="button" class="link" id="again">새로 고침</button>
+    </footer>
+
+    <script src="../engine/locate.js"></script>
+    <script src="panel.js"></script>
+  </body>
+</html>
